@@ -126,7 +126,17 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   HAL_TIM_Base_Start(&htim7);
-  
+
+    OWTouchReset();
+
+    uint32_t deviceID = OWSearch();
+    printf("ROM_NO: ");
+    for (int i = 0; i < 8; i++)
+    {
+        printf("%02X ", ROM_NO[i]);
+    }
+    printf("\n");
+    
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -137,11 +147,6 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
-    OWTouchReset();
-
-    uint32_t deviceID = OWSearch();
-    printf("Device ID: %lu\n", deviceID);
-    HAL_Delay(500);
 
   }
   /* USER CODE END 3 */

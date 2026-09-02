@@ -196,6 +196,7 @@ int OWTouchReset(void)
 
     // Complete the reset sequence recovery
     delayMicroseconds(410);
+    printf("Reset result is %i\n", result);
     return result;
 }
 
@@ -222,7 +223,7 @@ int OWSearch()
     if (!LastDeviceFlag)
     {
         // 1-Wire reset
-        if (!OWTouchReset())
+        if (OWTouchReset())
         {
             // reset the search
             LastDiscrepancy = 0;
